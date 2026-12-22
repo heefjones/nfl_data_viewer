@@ -1,0 +1,15 @@
+{
+  "name": "nfl-data-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A minimal NFLverse player game-log viewer.",
+  "scripts": {
+    "start": "node server.mjs",
+    "data": "node server.mjs --download-all",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

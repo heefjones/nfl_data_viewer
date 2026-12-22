@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore NFLverse player game logs and fantasy football statistics.">
+  <title>NFL Data Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="viewer">
+    <header class="header">
+      <div>
+        <p class="eyebrow">NFLVERSE / PLAYER STATS</p>
+        <h1>NFL Data Viewer<span class="accent">.</span></h1>
+        <p class="subtitle">Every player. Every recorded game. One simple view.</p>
+      </div>
+      <a class="source-link" href="https://github.com/nflverse/nflverse-data/releases/tag/stats_player" target="_blank" rel="noreferrer">Data source &nearr;</a>
+    </header>
+
+    <section class="panel" aria-label="Player game logs">
+      <div class="toolbar">
+        <div>
+          <h2>Player game logs</h2>
+          <p id="summary">Connecting to NFLverse...</p>
+        </div>
+        <label>Season<select id="season" disabled><option>Loading...</option></select></label>
+      </div>
+      <form id="filters" class="filters" role="search">
+        <label class="search">Player<input id="search" type="search" placeholder="Search name or player ID" autocomplete="off"></label>
+        <label>Position<select id="position"><option value="">All positions</option></select></label>
+        <label>Team<select id="team"><option value="">All teams</option></select></label>
+        <label>Week<select id="week"><option value="">All weeks</option></select></label>
+        <label>Games<select id="season-type"><option value="">Regular + playoffs</option><option value="REG">Regular season</option><option value="POST">Playoffs</option></select></label>
+        <label>Points<select id="scoring"><option value="fantasy_points_ppr">PPR</option><option value="fantasy_points">Standard</option></select></label>
+      </form>
+      <div class="status-line">
+        <p id="status" role="status" aria-live="polite">Loading available seasons...</p>
+        <button id="retry" class="button" type="button" hidden>Retry</button>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable player statistics" aria-busy="true">
+        <table>
+          <caption class="sr-only">One row per player and recorded NFL game. Fantasy points are NFLverse's supplied values.</caption>
+          <thead><tr>
+            <th scope="col" aria-sort="none"><button data-sort="player_display_name">Player</button></th>
+            <th scope="col">Pos</th><th scope="col">Team</th>
+            <th scope="col" aria-sort="none"><button data-sort="season">Season</button></th>
+            <th scope="col" aria-sort="none"><button data-sort="week">Week</button></th>
+            <th scope="col">Type</th><th scope="col">Opp</th>
+            <th scope="col">Pass Yds</th><th scope="col">Pass TD</th><th scope="col">INT</th>
+            <th scope="col">Rush Yds</th><th scope="col">Rush TD</th>
+            <th scope="col">Rec</th><th scope="col">Targets</th><th scope="col">Rec Yds</th><th scope="col">Rec TD</th>
+            <th scope="col">Solo Tkl</th><th scope="col">Sacks</th><th scope="col">FG Made</th>
+            <th scope="col" aria-sort="descending"><button data-sort="points">PPR Pts</button></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <footer class="pagination">
+        <p id="page-info">No data loaded</p>
+        <div><button id="previous" class="button" disabled>Previous</button><button id="next" class="button" disabled>Next</button></div>
+      </footer>
+    </section>
+    <p class="footnote">Includes all positions with recorded statistics, not every roster appearance. Missing values are shown as &mdash;. Supplied fantasy points are not a kicker or IDP scoring system.</p>
+    <p class="footnote">Source: <a href="https://nflreadr.nflverse.com/reference/load_player_stats.html" target="_blank" rel="noreferrer">NFLverse weekly player stats</a>. <a id="download-source" hidden target="_blank" rel="noreferrer">Download full season (all columns)</a></p>
+    <noscript>Enable JavaScript to load and filter player statistics.</noscript>
+  </main>
+</body>
+</html>
